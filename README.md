@@ -15,7 +15,7 @@ This guide layers multiple defences so that sensitive files are protected even i
 | Environment variable inheritance | Secrets loaded at startup are visible in the process environment |
 | Prompt injection (CVE-2025-55284) | Malicious content tricks Claude into exfiltrating secrets via DNS |
 
-> **Note:** `.claudeignore` is **not a real feature** — Claude reads files listed in it anyway.  
+> **Note:** `.claudeignore` is **not a real feature** - Claude reads files listed in it anyway.  
 > `.gitignore` protects your Git history, not your secrets from AI tools.
 
 ---
@@ -128,7 +128,7 @@ exit 0
 
 ---
 
-## Layer 3: Enable `/sandbox` (OS-Level Enforcement)
+## Layer 3: Enable `/sandbox` (OS-Level enforcement)
 
 `/sandbox` uses macOS **Seatbelt** or Linux **bubblewrap** to enforce deny rules at the OS level,
 closing the Bash bypass vector entirely.
@@ -139,14 +139,14 @@ Inside a Claude Code session, run:
 /sandbox
 ```
 
-With sandboxing active, deny rules block **all** access — including shell commands — not just
+With sandboxing active, deny rules block **all** access - including shell commands - not just
 Claude's built-in tools. This is the single most impactful step you can take.
 
 > `/sandbox` is per-session. If you close and reopen Claude Code, re-enable it.
 
 ---
 
-## Quick-Start Checklist
+## Checklist
 
 Copy this to your project and work through it top to bottom.
 
@@ -160,7 +160,7 @@ Copy this to your project and work through it top to bottom.
 
 ---
 
-## Defence Summary
+## Summary
 
 | Layer | Mechanism | Blocks Read tool | Blocks Bash | OS-enforced |
 |---|---|:---:|:---:|:---:|
@@ -172,11 +172,11 @@ Copy this to your project and work through it top to bottom.
 
 ---
 
-## Further Reading
+## Further reading
 
 - [Anthropic Claude Code Settings Docs](https://docs.anthropic.com/en/docs/claude-code/settings)
 - [Anthropic Claude Code Hooks Docs](https://docs.anthropic.com/en/docs/claude-code/hooks)
 - [Trail of Bits claude-code-config](https://github.com/trailofbits/claude-code-config)
-- [CVE-2025-55284 — DNS Exfiltration via Prompt Injection](https://embracethered.com/blog/posts/2025/claude-code-exfiltration-via-dns-requests/)
+- [CVE-2025-55284 - DNS Exfiltration via Prompt Injection](https://embracethered.com/blog/posts/2025/claude-code-exfiltration-via-dns-requests/)
 - [Knostic: Claude Code Automatically Loads .env Secrets](https://www.knostic.ai/blog/claude-loads-secrets-without-permission)
 - [The Register: Claude Code Ignores Ignore Rules](https://www.theregister.com/2026/01/28/claude_code_ai_secrets_files/)
